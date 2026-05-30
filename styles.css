@@ -1,0 +1,101 @@
+:root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-color: #f3f4f6;
+    --surface: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --danger: #ef4444;
+    --success: #10b981;
+    --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body { background-color: var(--bg-color); color: var(--text-main); }
+
+/* View toggling */
+.view-container { display: none; min-height: 100vh; }
+.view-container.active { display: block; }
+
+/* Auth Box */
+#auth-view { display: none; align-items: center; justify-content: center; }
+#auth-view.active { display: flex; }
+.auth-box { background: var(--surface); padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); width: 100%; max-width: 400px; }
+.auth-box h2 { margin-bottom: 0.5rem; }
+.auth-box p { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* Forms */
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 0.9rem; }
+.form-group input, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; outline: none; transition: border-color 0.2s; }
+.form-group input:focus { border-color: var(--primary); }
+.error-msg { color: var(--danger); font-size: 0.85rem; margin-bottom: 1rem; }
+
+.mock-badge { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 0.75rem; border-radius: 6px; font-size: 0.85rem; margin-bottom: 1rem; text-align: center; font-weight: 500; }
+
+.hint-text { font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem; text-align: center; }
+
+/* Buttons */
+button { cursor: pointer; border: none; border-radius: 6px; padding: 0.75rem 1.5rem; font-weight: 600; transition: background 0.2s; }
+.btn-primary { background: var(--primary); color: white; width: 100%; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+.btn-danger { background: var(--danger); color: white; padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+
+/* Dashboard Layout */
+.top-nav { background: var(--surface); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+.nav-brand { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+.dashboard-content { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+
+/* Cards & Panels */
+.summary-cards { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+.card { background: var(--surface); padding: 1.5rem; border-radius: 8px; flex: 1; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.card h3 { color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.card .amount { font-size: 2rem; font-weight: 700; margin-top: 0.5rem; }
+.text-green { color: var(--success); }
+
+.main-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+.panel { background: var(--surface); padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.panel h3 { margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+
+/* List header with filter */
+.list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+.list-header h3 { margin: 0; }
+.filter-controls { display: flex; gap: 0.75rem; align-items: center; }
+.date-filter-input { padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; outline: none; cursor: pointer; font-size: 0.9rem; transition: border-color 0.2s; }
+.date-filter-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1); }
+.btn-filter-reset { padding: 0.5rem 1rem; background: #f3f4f6; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: background 0.2s; }
+.btn-filter-reset:hover { background: #e5e7eb; }
+
+/* Table */
+.table-container { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: #f9fafb; font-weight: 600; color: var(--text-muted); }
+
+/* Select dropdown styling */
+select { width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; outline: none; transition: border-color 0.2s; font-size: 1rem; background-color: white; cursor: pointer; }
+select:focus { border-color: var(--primary); }
+
+/* Additional text colors */
+.text-info { color: #3b82f6; }
+.text-good { color: var(--success); }
+.text-bad { color: var(--danger); }
+.text-best { color: #8b5cf6; }
+
+/* Category summary section */
+.category-summary { margin-top: 2rem; }
+.category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+
+.category-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; border-radius: 8px; position: relative; overflow: hidden; }
+.category-card.good { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+.category-card.bad { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+.category-card.best { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+
+.category-card h4 { font-size: 0.9rem; margin-bottom: 0.5rem; opacity: 0.9; }
+.category-card .spent { font-size: 1.5rem; font-weight: 700; margin: 0.5rem 0; }
+.category-card .budget { font-size: 0.85rem; opacity: 0.8; margin-bottom: 0.5rem; }
+.category-card .progress-bar { background: rgba(255,255,255,0.3); height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 0.5rem; }
+.category-card .progress-fill { background: rgba(255,255,255,0.8); height: 100%; border-radius: 3px; transition: width 0.3s; }
+.category-card .status-badge { display: inline-block; background: rgba(255,255,255,0.3); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-top: 0.5rem; }

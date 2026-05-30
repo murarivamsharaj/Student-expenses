@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="auth-view" class="view-container active">
+        <div class="auth-box">
+            <h2>Welcome Back</h2>
+            <p>Sign in to manage your student expenses</p>
+            <div id="mock-mode-badge" class="mock-badge">🧪 MOCK MODE - Test without backend</div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="student@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="password123">
+                </div>
+                <div class="error-msg" id="login-error"></div>
+                <button type="submit" class="btn-primary">Login</button>
+                <p class="hint-text">Test credentials: student@example.com / password123</p>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboard-view" class="view-container">
+        <header class="top-nav">
+            <div class="nav-brand">ExpenseTracker</div>
+            <div class="nav-user">
+                <span id="user-greeting">Hello, Student</span>
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <section class="summary-cards">
+                <div class="card">
+                    <h3>Total Expenses</h3>
+                    <p id="total-expenses" class="amount">₹0.00</p>
+                </div>
+               <div class="card">
+    <h3>Monthly Budget Limit</h3>
+    <p id="total-budget" class="amount text-info">₹50,000.00</p>
+    <div style="margin-top: 15px;">
+        <label for="budget-limit" style="font-size: 0.8rem; color: #666;">Adjust Limit:</label>
+        <input type="range" id="budget-limit" min="10000" max="100000" step="1000" value="50000" style="width: 100%; cursor: pointer;">
+    </div>
+</div>
+                <div class="card">
+                    <h3>Budget Status</h3>
+                    <p id="budget-status" class="amount text-green">Best</p>
+                </div>
+            </section>
+
+            <div class="main-grid">
+                <section class="form-section panel">
+                    <h3>Add New Expense</h3>
+                    <form id="expense-form">
+                        <div class="form-group">
+                            <label for="title">Title</label>
+                            <input type="text" id="title" required placeholder="e.g., Textbooks">
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Amount</label>
+                            <input type="number" id="amount" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="1">🏠 Hostel</option>
+                                <option value="2">🍽️ Food</option>
+                                <option value="3">📚 Education</option>
+                                <option value="4">🚗 Transport</option>
+                                <option value="5">🛍️ Shopping</option>
+                                <option value="6">🎬 Entertainment</option>
+                                <option value="7">📦 Others</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Notes</label>
+                            <textarea id="notes" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Save Expense</button>
+                    </form>
+                </section>
+
+                <section class="list-section panel">
+                    <div class="list-header">
+    <h3>Recent Expenses</h3>
+    <div class="filter-controls">
+        <input type="month" id="date-filter" class="date-filter-input" title="Filter by month">
+        <button id="reset-filter" class="btn-filter-reset">Reset</button>
+    </div>
+</div>
+                    <div class="table-container">
+                        <table id="expense-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expense-tbody">
+                                </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <section class="category-summary panel">
+                <h3>Category-wise Budget Status</h3>
+                <div id="category-breakdown" class="category-grid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+            <section class="panel ai-tips-section" style="margin-top: 20px; background: linear-gradient(135deg, #f0f7ff, #e6f0fa); border-left: 4px solid #0066cc;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <span style="font-size: 1.5rem;">🤖</span>
+                    <h3 style="margin: 0; color: #0066cc;">AI Insights & Tips</h3>
+                </div>
+                <p id="ai-tip-text" style="color: #333; font-style: italic; line-height: 1.5; margin: 0;">
+                    </p>
+                    <p>AI Money Saving Tips Library
+const AI_TIPS 
+   <b><br> "💡 **Cook at home:** Preparing meals instead of ordering out can cut your food budget by up to 50%!",
+   <br> "💡 **The 24-Hour Rule:** Wait 24 hours before making any non-essential purchase. It prevents impulse buying.",
+   <br> "💡 **Student Discounts:** Always ask if a store offers a student discount. Your ID card is a money-saver!",
+  <br>  "💡 **Used Textbooks:** Rent or buy used textbooks instead of new ones, and sell them when the semester ends.",
+  <br>  "💡 **Cancel Unused Subs:** Review your streaming and app subscriptions monthly. Cancel what you haven't used in 30 days.",
+  <br>  "💡 **Use Public Transit:** Relying on buses or campus shuttles is significantly cheaper than cabs or rideshares.",
+   <br> "💡 **Buy in Bulk:** For non-perishable items like toiletries or snacks, splitting bulk purchases with roommates saves money."
+</p>
+            </section>
+            
+        </main>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
